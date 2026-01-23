@@ -8,62 +8,104 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Стилизация всего тела страницы */
         body {
-            background-color: #000; /* Черный фон */
-            color: #FFF; /* Белый цвет текста */
-            font-family: 'Montserrat', sans-serif; /* Красивый современный шрифт */
-            display: flex; /* Используем flexbox для центрирования содержимого */
-            justify-content: center; /* Горизонтальное центрирование */
-            align-items: center; /* Вертикальное центрирование */
-            min-height: 100vh; /* Минимальная высота на весь экран */
-            margin: 0; /* Убираем стандартные отступы у body */
-            text-align: center; /* Центрирование текста внутри контейнера */
-            flex-direction: column; /* Элементы будут располагаться друг под другом */
+            background-color: #000;
+            color: #FFF;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
         }
 
-        /* Стилизация основного заголовка */
+        /* Стиль для квадратной плашки-логотипа */
+        .logo-placeholder {
+            width: 120px;          /* Квадратная плашка */
+            height: 120px;
+            background-color: #333; /* Тёмно-серый фон как заглушка */
+            margin-bottom: 24px;    /* Отступ от логотипа до заголовка */
+            border: 1px solid #555; /* Лёгкая граница для выделения */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            /* Если вы позже вставите изображение — замените этот блок на <img> */
+        }
+
         h1 {
-            font-size: 4em; /* Большой размер шрифта */
-            font-weight: 700; /* Жирное начертание */
-            margin-bottom: 0.2em; /* Небольшой отступ снизу */
-            letter-spacing: 3px; /* Расстояние между буквами для "красоты" */
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); /* Легкая белая тень для эффекта свечения */
-            padding: 0 20px; /* Отступы по бокам для лучшего вида на маленьких экранах */
-        }
-
-        /* Стилизация дополнительной строки */
-        p {
-            font-size: 1.5em; /* Размер шрифта для второй строки */
-            font-weight: 400; /* Нормальное начертание */
-            opacity: 0.8; /* Немного прозрачный для меньшего акцента */
-            margin-top: 0; /* Убираем стандартный отступ сверху у параграфа */
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 0.2em;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
             padding: 0 20px;
         }
 
-        /* Медиа-запросы для адаптации на мобильных устройствах */
+        p.city {
+            font-size: 1.5em;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 0;
+            padding: 0 20px;
+        }
+
+        /* Стиль для уведомления о технических работах */
+        .maintenance {
+            margin-top: 24px;
+            font-size: 1.2em;
+            color: #ff4d4d; /* Ярко-красный цвет */
+            font-weight: 600;
+            padding: 0 20px;
+        }
+
         @media (max-width: 768px) {
+            .logo-placeholder {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 18px;
+            }
             h1 {
-                font-size: 2.5em; /* Меньший размер шрифта на маленьких экранах */
+                font-size: 2.5em;
                 letter-spacing: 1px;
             }
-            p {
-                font-size: 1.1em; /* Меньший размер шрифта для подписи */
+            p.city {
+                font-size: 1.1em;
+            }
+            .maintenance {
+                font-size: 1em;
             }
         }
 
         @media (max-width: 480px) {
+            .logo-placeholder {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 14px;
+            }
             h1 {
                 font-size: 1.8em;
             }
-            p {
+            p.city {
+                font-size: 0.9em;
+            }
+            .maintenance {
                 font-size: 0.9em;
             }
         }
     </style>
 </head>
 <body>
+    <!-- ЛОГО: квадратная плашка-заглушка. Позже можно заменить на <img src="путь_к_логотипу.png" alt="Логотип"> -->
+    <img src="snezhnij_lev_logo_small.jpg" alt="Логотип ТС Снежный Лев" style="width:120px; height:120px; object-fit:cover; margin-bottom:24px;">
+
     <h1>ТС "СНЕЖНЫЙ ЛЕВ"</h1>
-    <p>(г. Мончегорск)</p>
+    <p class="city">(г. Мончегорск)</p>
+
+    <div class="maintenance">Сайт временно не работает, ведутся технические работы</div><br><a>По всем вопросам пишите на e-mail sgemam@mail.ru</a>
 </body>
 </html>
