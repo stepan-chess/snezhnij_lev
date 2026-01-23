@@ -8,33 +8,81 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        /* CSS-переменные для легкой настройки */
+        :root {
+            /* Размеры перфорации для десктопа (увеличены) */
+            --perforation-strip-width: 100px; /* Ширина всей полосы перфорации */
+            --hole-width: 40px;              /* Ширина самого отверстия (горизонтально) */
+            --hole-height: 25px;             /* Высота самого отверстия (вертикально) */
+            --hole-vertical-spacing: 70px;   /* Вертикальное расстояние от центра одного отверстия до центра следующего */
+            --hole-border-radius: 5px;       /* Радиус скругления углов отверстия */
+            --main-bg-color: #000;           /* Основной цвет фона страницы (чисто черный) */
+        }
+
         body {
-            background-color: #000;
-            color: #FFF;
+            background-color: var(--main-bg-color); /* Чисто черный фон */
+            color: #FFF; /* Белый цвет текста */
             font-family: 'Montserrat', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            min-height: 100vh; /* Высота на весь экран */
             margin: 0;
             text-align: center;
             flex-direction: column;
-            padding: 20px;
+            position: relative; /* Необходим для позиционирования псевдоэлементов */
+            overflow-x: hidden; /* Скрываем возможный горизонтальный скролл от фиксированных элементов */
+            /* Отступы для контента, чтобы он не перекрывал перфорацию */
+            padding: 20px var(--perforation-strip-width);
+            box-sizing: border-box; /* Учитываем padding в общей ширине/высоте body */
         }
 
-        /* Стиль для квадратной плашки-логотипа */
-        .logo-placeholder {
-            width: 120px;          /* Квадратная плашка */
+        /* Стиль для перфорации по краям (белые прямоугольные "дырки" на черном фоне) */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed; /* Фиксированное положение относительно окна браузера */
+            top: 0;
+            bottom: 0;
+            width: var(--perforation-strip-width);
+            background-color: white; /* ЭТОТ ЦВЕТ БУДЕТ ВИДЕН В МЕСТАХ МАСКИ, ГДЕ ОНА БЕЛАЯ */
+            z-index: -1; /* Размещаем полосы за основным контентом */
+
+            /* ========================================================================= */
+            /* SVG-маска с fill="white" - параметры рассчитаны для десктопной версии,
+               адаптация происходит через mask-size и CSS-переменные */
+            /* x = (strip_width - hole_width) / 2 = (100 - 40) / 2 = 30 */
+            /* y = (hole_vertical_spacing - hole_height) / 2 = (70 - 25) / 2 = 22.5 */
+            /* rx, ry = hole_border_radius = 5 */
+            mask-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMTAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMDAvc3ZnIj48cmVjdCB4PSIzMCIgeT0iMjIuNSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjI1IiByeD0iNSIgcnk9IjUiIGZpbGw9IndoaXRlIi8+PC9zdmc+');
+            mask-repeat: repeat-y; /* Повторяем только по вертикали */
+            /* mask-size масштабирует SVG по ширине полосы и по высоте интервала между отверстиями */
+            mask-size: var(--perforation-strip-width) var(--hole-vertical-spacing); 
+            mask-position-y: 0;
+
+            -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjcwIiB2aWV3Qm94PSIwIDAgMTAwIDcwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHg9IjMwIiB5PSIyMi41IiB3aWR0aD0iNDAiIGhlaWdodD0iMjUiIHJ4PSI1IiByeT0iNSIgZmlsbD0id2hpdGUiLz48L3N2Zz4=');
+            -webkit-mask-repeat: repeat-y;
+            -webkit-mask-size: var(--perforation-strip-width) var(--hole-vertical-spacing);
+            -webkit-mask-position-y: 0;
+            /* ========================================================================= */
+
+            border: none; /* Убираем все границы */
+        }
+
+        body::before {
+            left: 0; /* Левая полоса */
+        }
+
+        body::after {
+            right: 0; /* Правая полоса */
+        }
+
+        /* Стиль для логотипа */
+        .logo {
+            width: 120px;
             height: 120px;
-            background-color: #333; /* Тёмно-серый фон как заглушка */
-            margin-bottom: 24px;    /* Отступ от логотипа до заголовка */
-            border: 1px solid #555; /* Лёгкая граница для выделения */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #777;
-            font-size: 12px;
-            /* Если вы позже вставите изображение — замените этот блок на <img> */
+            object-fit: cover;
+            margin-bottom: 24px;
         }
 
         h1 {
@@ -43,7 +91,6 @@
             margin-bottom: 0.2em;
             letter-spacing: 3px;
             text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
-            padding: 0 20px;
         }
 
         p.city {
@@ -51,20 +98,35 @@
             font-weight: 400;
             opacity: 0.8;
             margin-top: 0;
-            padding: 0 20px;
         }
 
         /* Стиль для уведомления о технических работах */
         .maintenance {
             margin-top: 24px;
             font-size: 1.2em;
-            color: #ff4d4d; /* Ярко-красный цвет */
+            color: #ff4d4d;
             font-weight: 600;
-            padding: 0 20px;
         }
 
+        /* Стиль для e-mail строки (обычный текст) */
+        p.contact-email {
+            margin-top: 10px;
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            text-decoration: none;
+        }
+
+        /* Медиа-запросы для адаптации на мобильных устройствах */
         @media (max-width: 768px) {
-            .logo-placeholder {
+            :root {
+                --perforation-strip-width: 75px; /* Увеличены для планшетов */
+                --hole-width: 30px;
+                --hole-height: 18px;
+                --hole-vertical-spacing: 50px;
+                --hole-border-radius: 4px;
+            }
+            .logo {
                 width: 90px;
                 height: 90px;
                 margin-bottom: 18px;
@@ -79,10 +141,20 @@
             .maintenance {
                 font-size: 1em;
             }
+            p.contact-email {
+                font-size: 0.9em;
+            }
         }
 
         @media (max-width: 480px) {
-            .logo-placeholder {
+            :root {
+                --perforation-strip-width: 55px; /* Увеличены для мобильных */
+                --hole-width: 22px;
+                --hole-height: 14px;
+                --hole-vertical-spacing: 36px;
+                --hole-border-radius: 3px;
+            }
+            .logo {
                 width: 70px;
                 height: 70px;
                 margin-bottom: 14px;
@@ -96,16 +168,19 @@
             .maintenance {
                 font-size: 0.9em;
             }
+            p.contact-email {
+                font-size: 0.8em;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- ЛОГО: квадратная плашка-заглушка. Позже можно заменить на <img src="путь_к_логотипу.png" alt="Логотип"> -->
-    <img src="snezhnij_lev_logo_small.jpg" alt="Логотип ТС Снежный Лев" style="width:120px; height:120px; object-fit:cover; margin-bottom:24px;">
+    <img src="snezhnij_lev_logo_small.jpg" alt="Логотип ТС Снежный Лев" class="logo">
 
     <h1>ТС "СНЕЖНЫЙ ЛЕВ"</h1>
     <p class="city">(г. Мончегорск)</p>
 
-    <div class="maintenance">На сайте ведутся технические работы</div><br><a>По всем вопросам пишите на e-mail sgemam@mail.ru</a>
+    <div class="maintenance">На сайте ведутся технические работы</div>
+    <p class="contact-email">По всем вопросам пишите на e-mail sgemam@mail.ru</p>
 </body>
 </html>
